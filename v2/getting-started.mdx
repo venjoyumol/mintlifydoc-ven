@@ -1,0 +1,428 @@
+---
+title: "Getting Started with v2.0"
+description: "Complete guide to setting up Salsa as a Service v2.0 with AI features and IoT integration"
+---
+
+# Getting Started <span style={{ fontSize: '0.6em', background: 'linear-gradient(90deg, #6366f1, #8b5cf6)', color: 'white', padding: '2px 8px', borderRadius: '999px', verticalAlign: 'middle', marginLeft: '8px' }}>v2.0</span>
+
+Welcome to v2.0! This guide will help you set up your account and leverage the new AI-powered features, IoT sensors, and advanced integrations.
+
+---
+
+## Prerequisites
+
+<CardGroup cols={2}>
+  <Card title="Account Requirements" icon="user-check">
+    - Valid business email address
+    - Admin access to configure integrations
+    - Access to your restaurant's POS and inventory systems
+  </Card>
+  <Card title="Optional Hardware" icon="microchip" color="#6366f1">
+    **New in v2.0**: IoT sensor hardware for real-time quality and temperature monitoring.
+  </Card>
+</CardGroup>
+
+---
+
+## Quick Setup Wizard
+
+<Info>
+  **Smart Setup**: v2.0 includes an AI-powered setup wizard that analyzes your restaurant profile and recommends optimal configuration automatically.
+</Info>
+
+<Steps>
+  <Step title="Create Your Account">
+    Sign up with your business email. v2.0 offers SSO integration with Google, Microsoft, and Okta for enterprise customers.
+
+    <Tip>Enterprise customers can enable Single Sign-On during signup for seamless team access.</Tip>
+  </Step>
+  <Step title="Smart Profile Configuration">
+    The AI assistant analyzes your restaurant type and recommends optimal settings. Simply answer a few questions about your operations.
+  </Step>
+  <Step title="Connect Your Systems">
+    v2.0 detects compatible systems on your network and offers one-click integration setup for all supported platforms.
+  </Step>
+  <Step title="Import Historical Data">
+    Optionally import historical sales and production data to train the AI forecasting engine for immediate insights.
+  </Step>
+  <Step title="Configure AI Features">
+    Enable demand forecasting, quality prediction, and auto-reordering based on your operational needs.
+  </Step>
+</Steps>
+
+---
+
+## Account Setup
+
+### Step 1: Account Creation
+
+1. Visit the [signup page](https://app.salsaasaservice.com/signup)
+2. Choose your authentication method:
+   - Email/password with 2FA
+   - SSO (Google, Microsoft, Okta)
+   - SAML 2.0 for enterprise
+3. Verify your email or SSO provider
+4. Complete enhanced business verification
+
+<Note>
+  **Enhanced Security**: v2.0 supports biometric authentication, hardware security keys, and passwordless login options.
+</Note>
+
+### Step 2: AI-Assisted Profile Configuration
+
+Navigate to **Settings > Restaurant Profile** where the AI assistant guides you through setup.
+
+<Accordion title="Basic Information">
+  - Restaurant name, address, and contact details
+  - Cuisine type and specializations
+  - Number of locations and geographic regions
+  - Operating hours and peak times
+  - **New**: Upload your menu for automatic recipe suggestions
+</Accordion>
+
+<Accordion title="Kitchen Infrastructure">
+  - Kitchen size, layout, and equipment inventory
+  - Number of prep stations and production capacity
+  - Refrigeration and storage specifications
+  - **New**: IoT sensor placement recommendations
+  - **New**: Equipment integration (smart ovens, refrigerators)
+</Accordion>
+
+<Accordion title="Operations">
+  - Daily production volume and historical data
+  - Current salsa varieties and recipes
+  - Peak production hours and seasonal patterns
+  - **New**: AI analyzes your patterns and suggests optimization
+  - **New**: Waste tracking and sustainability goals
+</Accordion>
+
+<Accordion title="Team & Permissions">
+  - Team structure and department organization
+  - Role-based access control (RBAC) configuration
+  - Custom permission policies
+  - **New**: Biometric access control integration
+  - **New**: Activity-based authentication rules
+</Accordion>
+
+---
+
+## AI Feature Configuration
+
+### Demand Forecasting Setup
+
+<Steps>
+  <Step title="Enable Forecasting">
+    Go to **AI Features > Demand Forecasting** and toggle the feature on.
+  </Step>
+  <Step title="Connect Data Sources">
+    Link your POS system, reservation system, and external data sources (weather APIs, local event calendars).
+  </Step>
+  <Step title="Import Historical Data">
+    Import at least 90 days of historical sales data for optimal accuracy. The AI improves continuously over time.
+  </Step>
+  <Step title="Set Forecast Parameters">
+    Configure forecast horizon (7, 14, or 30 days), confidence intervals, and alert thresholds.
+  </Step>
+  <Step title="Review Initial Forecast">
+    The AI generates your first forecast within 24 hours. Review and adjust as needed.
+  </Step>
+</Steps>
+
+<Note>
+  **Forecast Accuracy**: The AI achieves 70–80% accuracy with 90 days of data and improves to 95%+ after 6 months of learning.
+</Note>
+
+### Quality Prediction
+
+Configure AI quality monitoring to detect issues before they occur:
+
+```javascript
+// Configure quality monitoring via API
+const qualityConfig = {
+  enabled: true,
+  monitoring_interval: "5m",
+  thresholds: {
+    temperature: { min: 35, max: 40, unit: "F" },
+    freshness_score: { min: 8.0, max: 10.0 },
+    consistency: { min: 7.5 }
+  },
+  alert_channels: ["email", "sms", "push", "slack"],
+  auto_action: {
+    low_quality_detected: "pause_production",
+    temperature_violation: "notify_manager"
+  }
+};
+```
+
+---
+
+## IoT Sensor Integration
+
+### Supported Sensor Types
+
+<CardGroup cols={3}>
+  <Card title="Temperature Sensors" icon="thermometer" color="#ef4444">
+    Monitor refrigeration and cooking temperatures in real-time across all stations.
+  </Card>
+  <Card title="Freshness Sensors" icon="leaf" color="#10b981">
+    RFID and chemical sensors track ingredient freshness throughout storage.
+  </Card>
+  <Card title="Quality Meters" icon="flask" color="#6366f1">
+    Automated pH, viscosity, and consistency measurement for every batch.
+  </Card>
+</CardGroup>
+
+### Setting Up IoT Sensors
+
+<Steps>
+  <Step title="Hardware Selection">
+    Choose compatible sensors from the [certified hardware catalog](https://salsaasaservice.com/hardware) or use pre-configured sensor kits.
+  </Step>
+  <Step title="Physical Installation">
+    Follow the installation guide for optimal sensor placement. The mobile app includes AR visualization to assist with positioning.
+  </Step>
+  <Step title="Network Configuration">
+    Connect sensors to your network via WiFi, Bluetooth, or the IoT gateway device.
+  </Step>
+  <Step title="Sensor Registration">
+    Use the mobile app to scan sensor QR codes and automatically register them to your account.
+  </Step>
+  <Step title="Calibration">
+    Run the automated calibration routine to ensure accurate readings from day one.
+  </Step>
+</Steps>
+
+<Warning>
+  **Hardware Requirements**: IoT sensors require a stable network connection. We recommend a dedicated IoT network for security and reliability.
+</Warning>
+
+---
+
+## Advanced Integration Setup
+
+### POS System Integration
+
+<Tabs>
+  <Tab title="Square">
+    <Steps>
+      <Step title="One-Click Connect">
+        Go to **Integrations > POS Systems** and click "Connect Square". Authorize with OAuth 2.0.
+      </Step>
+      <Step title="Automatic Menu Mapping">
+        AI automatically maps Square menu items to inventory items with 98% accuracy. Review and confirm.
+      </Step>
+      <Step title="Real-Time Sync">
+        Enable real-time inventory updates. Sales data syncs within 5 seconds.
+      </Step>
+      <Step title="Configure Webhooks">
+        Set up bidirectional webhooks for instant updates across both systems.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Toast">
+    <Steps>
+      <Step title="API Key Connection">
+        Enter your Toast API credentials. v2.0 supports Toast's latest v2 API.
+      </Step>
+      <Step title="Menu Sync">
+        AI maps complex menu structures including modifiers and combo items.
+      </Step>
+      <Step title="Multi-Location">
+        Configure location-specific settings for restaurant groups.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Clover">
+    <Steps>
+      <Step title="App Installation">
+        Install the Salsa as a Service v2.0 app from the Clover App Market.
+      </Step>
+      <Step title="Permission Grant">
+        Grant necessary permissions for inventory and sales data access.
+      </Step>
+      <Step title="Sync Configuration">
+        Choose sync frequency and data scope.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Enterprise POS">
+    For Oracle Micros, NCR Aloha, and other enterprise systems:
+
+    - **Custom Integration**: Our team builds tailored integrations
+    - **API Gateway**: Secure connectivity via our enterprise API gateway
+    - **ETL Pipeline**: Configure data transformation rules
+    - **Dedicated Support**: Enterprise customers get dedicated integration engineers
+  </Tab>
+</Tabs>
+
+### Supply Chain Integration
+
+<Info>
+  **New in v2.0**: Direct integration with major food distributors enables automated ordering based on AI forecasts.
+</Info>
+
+Supported distributors: Sysco, US Foods, Performance Food Group, Gordon Food Service, and local/regional distributors via API.
+
+### ERP System Integration
+
+<CodeGroup>
+  ```python Python SDK
+  from salsa_sdk import SalsaClient
+
+  client = SalsaClient(api_key="your_api_key")
+
+  erp_connection = client.integrations.connect_erp(
+      system="sap",
+      credentials={
+          "host": "erp.yourcompany.com",
+          "client": "100",
+          "username": "SALSA_INT",
+          "auth_type": "oauth"
+      },
+      sync_options={
+          "inventory": True,
+          "procurement": True,
+          "cost_accounting": True,
+          "frequency": "real-time"
+      }
+  )
+
+  print(f"ERP connected: {erp_connection.status}")
+  ```
+
+  ```javascript JavaScript SDK
+  const client = new SalsaClient({ apiKey: "your_api_key" });
+
+  const erpConnection = await client.integrations.connectERP({
+    system: "sap",
+    credentials: {
+      host: "erp.yourcompany.com",
+      client: "100",
+      username: "SALSA_INT",
+      authType: "oauth"
+    },
+    syncOptions: {
+      inventory: true,
+      procurement: true,
+      costAccounting: true,
+      frequency: "real-time"
+    }
+  });
+
+  console.log(`ERP connected: ${erpConnection.status}`);
+  ```
+</CodeGroup>
+
+---
+
+## First Production Run with AI
+
+<Steps>
+  <Step title="Review AI Forecast">
+    Check the demand forecast for today and upcoming days in **Dashboard > Forecast**.
+  </Step>
+  <Step title="Start Smart Production">
+    Navigate to **Production > Smart Batch** and let AI recommend optimal batch size and timing.
+  </Step>
+  <Step title="Real-Time Monitoring">
+    IoT sensors automatically track production quality. View live metrics on your dashboard or mobile app.
+  </Step>
+  <Step title="Quality Verification">
+    AI analyzes sensor data and provides quality score predictions before batch completion.
+  </Step>
+  <Step title="Complete & Learn">
+    Complete the batch. AI learns from this production run to improve future forecasts and recommendations.
+  </Step>
+</Steps>
+
+---
+
+## Mobile App Features
+
+<CardGroup cols={3}>
+  <Card title="Offline Mode" icon="wifi-slash" color="#6366f1">
+    Full functionality without internet. Changes auto-sync when the connection returns.
+  </Card>
+  <Card title="AR Sensor Placement" icon="camera" color="#10b981">
+    Use augmented reality to visualize and confirm optimal sensor placement in your kitchen.
+  </Card>
+  <Card title="Voice Commands" icon="microphone" color="#f59e0b">
+    Hands-free operation with natural language voice commands for common production tasks.
+  </Card>
+</CardGroup>
+
+---
+
+## Migration from v1.0
+
+<Tabs>
+  <Tab title="Automatic Migration">
+    **Recommended for most customers.**
+
+    <Steps>
+      <Step title="Request Migration">
+        Submit a migration request from your v1.0 dashboard.
+      </Step>
+      <Step title="Team Review">
+        Our team reviews your current configuration and flags any compatibility notes.
+      </Step>
+      <Step title="Zero-Downtime Migration">
+        Migration happens automatically — all data, recipes, and integrations transfer seamlessly.
+      </Step>
+      <Step title="Training">
+        Receive guided training on new v2.0 features from our customer success team.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Manual Migration">
+    **For customers with complex custom configurations.**
+
+    <Steps>
+      <Step title="Export Data">
+        Export all data from v1.0 using the migration tool in your dashboard.
+      </Step>
+      <Step title="Review Compatibility Report">
+        Examine the generated report for any custom integrations that need updating.
+      </Step>
+      <Step title="Adjust Integrations">
+        Update custom integrations to align with the v2.0 API.
+      </Step>
+      <Step title="Import & Validate">
+        Import data into your v2.0 account and run the validation suite before going live.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+---
+
+## Next Steps
+
+<CardGroup cols={3}>
+  <Card title="Advanced Usage" icon="bolt" href="/v2/advanced-usage">
+    Deep dive into AI forecasting, IoT monitoring, and workflow automation.
+  </Card>
+  <Card title="Integrations Guide" icon="plug" href="/v2/integrations">
+    Explore all 50+ available integrations and connection options.
+  </Card>
+  <Card title="API Documentation" icon="code" href="/v2/api-reference">
+    Build custom integrations with the GraphQL API.
+  </Card>
+</CardGroup>
+
+---
+
+## Need Help?
+
+<Note>
+  **Free Onboarding**: All v2.0 customers receive complimentary onboarding sessions with our customer success team.
+</Note>
+
+| Channel | Details | Availability |
+|---|---|---|
+| 🤖 AI Assistant | In-app guidance and answers | 24/7 |
+| 💬 Live Chat | Real-time chat in your dashboard | 24/7 |
+| 📧 Email | support@salsaasaservice.com | 2–4 hr response |
+| 📞 Phone | 1-800-SALSA-V2 | Extended hours |
+| 🎥 Video Library | Tutorials for all features | On demand |
+| 📚 Documentation | Full guides and API reference | On demand |

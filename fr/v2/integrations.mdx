@@ -1,0 +1,334 @@
+---
+title: "Intégrations"
+description: "Connectez Salsa as a Service v2.0 avec 50+ systèmes de restaurant, plateformes POS et outils d'entreprise"
+---
+
+# Intégrations <span style={{ fontSize: '0.6em', background: 'linear-gradient(90deg, #6366f1, #8b5cf6)', color: 'white', padding: '2px 8px', borderRadius: '999px', verticalAlign: 'middle', marginLeft: '8px' }}>v2.0</span>
+
+Salsa as a Service v2.0 se connecte de manière transparente avec votre stack technologique de restaurant existant. Avec 50+ intégrations pré-construites et une API flexible, vous pouvez unifier vos opérations et éliminer les silos de données.
+
+---
+
+## Catégories d'intégration
+
+<CardGroup cols={3}>
+  <Card title="Point de vente" icon="cash-register" href="#systemes-point-de-vente">
+    Connectez les principales plateformes POS pour une synchronisation ventes et inventaire en temps réel.
+  </Card>
+  <Card title="Chaîne d'approvisionnement" icon="truck" href="#chaine-dapprovisionnement--distributeurs">
+    Intégrez les distributeurs alimentaires pour des commandes automatisées pilotées par IA.
+  </Card>
+  <Card title="Gestion de cuisine" icon="utensils" href="#systemes-de-gestion-de-cuisine">
+    Synchronisez avec KDS, gestion de recettes et systèmes d'automatisation de cuisine.
+  </Card>
+  <Card title="Systèmes d'entreprise" icon="building" href="#systemes-dentreprise">
+    Connectez ERP, comptabilité et plateformes d'intelligence d'affaires.
+  </Card>
+  <Card title="Communication" icon="bell" href="#communication--notifications">
+    Intégrez Slack, Teams, SMS et autres outils de notification.
+  </Card>
+  <Card title="IoT et matériel" icon="microchip" href="#integration-iot--materiel">
+    Connectez capteurs, balances et équipement de cuisine intelligent.
+  </Card>
+</CardGroup>
+
+---
+
+## Systèmes de point de vente
+
+<Tabs>
+  <Tab title="Square">
+    <span style={{ display: 'inline-block', background: '#10b981', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐⭐⭐ Natif</span>
+
+    **Temps de configuration** : 5 minutes &nbsp;|&nbsp; **API** : Square v2
+
+    **Fonctionnalités** : Synchronisation des ventes en temps réel (< 5s), mises à jour bidirectionnelles d'inventaire, mappage de menu par IA, support multi-emplacements, réconciliation des paiements.
+
+    ```bash
+    # Configuration rapide via CLI
+    salsa integrations add square \
+      --oauth \
+      --locations all \
+      --sync realtime
+    ```
+  </Tab>
+  <Tab title="Toast">
+    <span style={{ display: 'inline-block', background: '#10b981', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐⭐⭐ Natif</span>
+
+    **Temps de configuration** : 10 minutes &nbsp;|&nbsp; **API** : Toast API v2
+
+    **Fonctionnalités** : Synchronisation menu et inventaire en temps réel, support de structures de menu complexes (modificateurs, combos), groupes multi-emplacements, intégration main-d'œuvre, synchronisation cartes cadeaux et fidélité.
+
+    ```javascript
+    const salsa = new SalsaClient(apiKey);
+
+    await salsa.integrations.connect({
+      provider: 'toast',
+      credentials: {
+        clientId: process.env.TOAST_CLIENT_ID,
+        clientSecret: process.env.TOAST_CLIENT_SECRET,
+        restaurantGuid: process.env.TOAST_RESTAURANT_GUID
+      },
+      options: {
+        syncInterval: '5m',
+        includeLabor: true,
+        menuMapping: 'auto'
+      }
+    });
+    ```
+  </Tab>
+  <Tab title="Clover">
+    <span style={{ display: 'inline-block', background: '#10b981', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐⭐⭐ Natif</span>
+
+    **Temps de configuration** : 5 minutes &nbsp;|&nbsp; **Installation** : Clover App Market
+
+    **Fonctionnalités** : Synchronisation d'inventaire en temps réel, gestion des commandes, synchronisation des données clients, intégration des rapports.
+
+    Recherchez **"Salsa as a Service v2.0"** dans votre tableau de bord Clover pour installer.
+  </Tab>
+  <Tab title="Lightspeed">
+    <span style={{ display: 'inline-block', background: '#6366f1', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐⭐ Partenaire certifié</span>
+
+    **Temps de configuration** : 15 minutes &nbsp;|&nbsp; **Compatibilité** : Lightspeed Restaurant (anciennement Upserve)
+
+    **Fonctionnalités** : Synchronisation menu et inventaire, rapports de ventes, support multi-emplacements, intégration données clients.
+  </Tab>
+  <Tab title="TouchBistro">
+    <span style={{ display: 'inline-block', background: '#6366f1', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐⭐ Partenaire certifié</span>
+
+    **Temps de configuration** : 15 minutes
+
+    **Fonctionnalités** : Synchronisation menu et inventaire, intégration commandes en salle, support multi-emplacements, intégration réservations.
+  </Tab>
+  <Tab title="Revel">
+    <span style={{ display: 'inline-block', background: '#6366f1', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐⭐ Partenaire certifié</span>
+
+    **Temps de configuration** : 20 minutes
+
+    **Fonctionnalités** : Intégration de niveau entreprise, support multi-emplacements, rapports avancés, synchronisation de gestion d'inventaire.
+  </Tab>
+</Tabs>
+
+---
+
+## Chaîne d'approvisionnement & Distributeurs
+
+<Info>
+  **Nouveau dans v2.0** : Les intégrations directes avec les distributeurs permettent des commandes entièrement automatisées basées sur les prévisions de demande IA — réduisant le temps de commande de 40% et les ruptures de stock de 60%.
+</Info>
+
+<Tabs>
+  <Tab title="Sysco">
+    <span style={{ display: 'inline-block', background: '#10b981', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐⭐⭐ Natif</span>
+
+    **Fonctionnalités** : Commande automatisée basée sur prévisions IA, disponibilité d'inventaire en temps réel, mises à jour de tarifs et catalogue, suivi de commande, réconciliation des factures.
+
+    ```python
+    from salsa_sdk import SalsaClient
+
+    client = SalsaClient(api_key="your_key")
+
+    sysco_config = client.suppliers.configure("sysco", {
+        "account_number": "123456789",
+        "delivery_window": "tue-thu",
+        "auto_order": True,
+        "approval_threshold": 500,
+        "preferred_items": True
+    })
+    ```
+  </Tab>
+  <Tab title="US Foods">
+    <span style={{ display: 'inline-block', background: '#10b981', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐⭐⭐ Natif</span>
+
+    **Fonctionnalités** : Commande directe via US Foods Connect, intégration du catalogue produits, tarification et disponibilité, planification de livraison, facturation numérique.
+
+    Liez votre compte US Foods dans **Paramètres > Intégrations**.
+  </Tab>
+  <Tab title="Performance Food Group">
+    <span style={{ display: 'inline-block', background: '#6366f1', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐⭐ Partenaire certifié</span>
+
+    **Marques** : Performance Foodservice, Vistar, Roma, Reinhart
+
+    **Fonctionnalités** : Intégration du système de commande PFG, support multi-marques, vérification d'inventaire en temps réel, historique des commandes et analytique.
+  </Tab>
+  <Tab title="Gordon Food Service">
+    <span style={{ display: 'inline-block', background: '#6366f1', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐⭐ Partenaire certifié</span>
+
+    **Régions** : États-Unis et Canada
+
+    **Fonctionnalités** : Commande GFS Direct, informations et spécifications produits, gestion des livraisons, mises à jour des prix.
+  </Tab>
+  <Tab title="Fournisseurs locaux">
+    <span style={{ display: 'inline-block', background: '#f59e0b', color: 'white', fontSize: '0.75em', padding: '1px 8px', borderRadius: '4px', marginBottom: '12px' }}>⭐⭐⭐ Personnalisé</span>
+
+    **Fonctionnalités** : Intégration de fournisseur personnalisée via API, commande par e-mail, création de commande manuelle avec modèles, import/export CSV.
+
+    Contactez notre équipe d'intégration pour les connexions de fournisseurs personnalisés.
+  </Tab>
+</Tabs>
+
+---
+
+## Systèmes d'entreprise
+
+### Intégration ERP
+
+<Tabs>
+  <Tab title="SAP">
+    **Produits supportés** : SAP Business One, SAP S/4HANA, SAP ECC
+
+    **Points d'intégration** : Gestion des matériaux (MM), Comptabilité financière (FI), Contrôle de gestion (CO), Planification de production (PP)
+
+    ```
+    Salsa → SAP : Bons de commande, mouvements d'inventaire, données de production
+    SAP → Salsa : Données de référence, centres de coûts, comptes GL, fournisseurs
+    ```
+
+    <Note>Les clients entreprise reçoivent un support d'intégration SAP dédié.</Note>
+  </Tab>
+  <Tab title="Oracle">
+    **Produits supportés** : Oracle E-Business Suite, Oracle Cloud ERP, Oracle NetSuite
+
+    **Points d'intégration** : Gestion de la chaîne d'approvisionnement, gestion financière, approvisionnement, gestion des stocks
+
+    APIs REST et SOAP supportées.
+  </Tab>
+  <Tab title="Microsoft Dynamics">
+    **Produits supportés** : Dynamics 365 Finance, Dynamics 365 Supply Chain Management, Dynamics 365 Business Central
+
+    Intégration native Azure AD avec support SSO inclus.
+  </Tab>
+</Tabs>
+
+### Intelligence d'affaires
+
+<CardGroup cols={3}>
+  <Card title="Tableau" icon="chart-bar">
+    Connecteur natif avec modèles de tableau de bord pré-construits, actualisation en temps réel et accès complet aux métriques de production, inventaire, qualité et coûts.
+  </Card>
+  <Card title="Power BI" icon="microsoft">
+    Support Power BI Desktop et Service avec actualisation planifiée, sécurité au niveau des lignes et visuels personnalisés. Recherchez "Salsa as a Service" dans les connecteurs Power BI.
+  </Card>
+  <Card title="Looker" icon="magnifying-glass">
+    Modèles LookML pré-construits, analytique intégrée et explores personnalisés. Les clients entreprise reçoivent un support LookML dédié.
+  </Card>
+</CardGroup>
+
+---
+
+## Communication & Notifications
+
+<Tabs>
+  <Tab title="Slack">
+    Alertes en temps réel, mises à jour de production, alertes qualité et avertissements d'inventaire routés vers n'importe quel canal.
+
+    **Commandes du bot :**
+    ```
+    /salsa forecast          # Voir les prévisions du jour
+    /salsa inventory [item]  # Vérifier les niveaux de stock
+    /salsa production        # État de production actuel
+    /salsa quality           # Scores de qualité récents
+    ```
+
+    Ajoutez le bot Salsa depuis le **Répertoire d'applications Slack**.
+  </Tab>
+  <Tab title="Microsoft Teams">
+    Intégration de canal Teams avec cartes adaptatives pour des notifications enrichies, commandes de bot et partage de fichiers (rapports, exports).
+
+    Disponible dans le **Microsoft Teams App Store**.
+  </Tab>
+  <Tab title="SMS et voix">
+    **Fournisseurs** : Twilio, AWS SNS, passerelle SMS personnalisée
+
+    **Cas d'usage** : Alertes critiques (violations de température), notifications de livraison, demandes d'approbation, notifications d'urgence.
+
+    Configurez dans **Paramètres > Notifications > SMS**.
+  </Tab>
+</Tabs>
+
+---
+
+## Intégrations personnalisées
+
+### Méthodes d'intégration
+
+<CardGroup cols={3}>
+  <Card title="API REST" icon="code" href="/fr/v2/reference-api">
+    Endpoints REST traditionnels pour une large compatibilité avec toute plateforme ou langage.
+  </Card>
+  <Card title="API GraphQL" icon="brackets-curly" href="/fr/v2/reference-api#graphql">
+    Requêtes flexibles et abonnements WebSocket en temps réel. Nouveau dans v2.0.
+  </Card>
+  <Card title="Webhooks" icon="webhook" href="/fr/v2/reference-api#webhooks">
+    Notifications d'événements en temps réel envoyées directement vers vos systèmes.
+  </Card>
+</CardGroup>
+
+### Développement d'intégration
+
+<Steps>
+  <Step title="Consulter la documentation">
+    Explorez la [Référence API](/fr/v2/reference-api) et les guides développeur pour comprendre les endpoints et modèles de données disponibles.
+  </Step>
+  <Step title="Obtenir les identifiants API">
+    Générez des clés API depuis **Paramètres > Développeur** dans votre tableau de bord.
+  </Step>
+  <Step title="Utiliser un SDK">
+    SDKs officiels disponibles pour : JavaScript/Node.js, Python, PHP, Ruby, Go, Java, C# et Swift.
+  </Step>
+  <Step title="Tester dans le Sandbox">
+    Utilisez l'environnement sandbox sur `https://api-sandbox.salsaasaservice.com/v2` pour des tests sécurisés.
+  </Step>
+  <Step title="Déployer en production">
+    Passez en production en toute confiance après des tests et une validation approfondis.
+  </Step>
+</Steps>
+
+---
+
+## Demander de nouvelles intégrations
+
+Vous ne voyez pas votre système ? Nous ajoutons continuellement de nouvelles intégrations.
+
+<Steps>
+  <Step title="Soumettre une demande">
+    Soumettez une demande d'intégration via votre tableau de bord ou par e-mail.
+  </Step>
+  <Step title="Voter pour les demandes">
+    Votez pour les intégrations demandées par la communauté pour aider à prioriser la feuille de route.
+  </Step>
+  <Step title="Suivre l'avancement">
+    Suivez l'avancement du développement des intégrations demandées dans votre tableau de bord.
+  </Step>
+  <Step title="Rejoindre la bêta">
+    Inscrivez-vous aux programmes bêta pour tester les nouvelles intégrations avant la disponibilité générale.
+  </Step>
+</Steps>
+
+<Note>
+  **Bientôt disponible** : DoorDash Drive, Uber Eats Manager, Grubhub Direct, Yelp Guest Manager, OpenTable, 7shifts, HotSchedules.
+</Note>
+
+---
+
+## Support d'intégration
+
+<CardGroup cols={2}>
+  <Card title="Documentation" icon="book" href="/fr/v2/reference-api">
+    Documentation API complète et guides d'intégration.
+  </Card>
+  <Card title="Portail développeur" icon="terminal" href="https://developers.salsaasaservice.com">
+    Explorateur API interactif et outils de test.
+  </Card>
+</CardGroup>
+
+<Note>
+  **Support d'intégration entreprise** : Les clients entreprise reçoivent des ingénieurs d'intégration dédiés et un support prioritaire.
+</Note>
+
+| Canal | Détails |
+|---|---|
+| 📧 E-mail | integrations@salsaasaservice.com |
+| 💬 Discord | Communauté développeur |
+| 📚 Base de connaissances | Tutoriels d'intégration |
+| 🎥 Guides vidéo | Guides pas à pas |

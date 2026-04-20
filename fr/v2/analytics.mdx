@@ -1,0 +1,200 @@
+---
+title: "Analytique et rapports"
+description: "Insights alimentés par IA avec analytique prédictive et visualisation de données IoT en temps réel"
+---
+
+# Analytique et rapports <span style={{ fontSize: '0.65em', background: '#6366f1', color: 'white', padding: '2px 10px', borderRadius: '999px', marginLeft: '8px' }}>v2.0</span>
+
+Transformez vos données opérationnelles en intelligence exploitable grâce à l’IA, à l’analytique prédictive et aux insights IoT en temps réel.
+
+---
+
+## 🧠 Aperçu
+
+<CardGroup cols={3}>
+  <Card title="Prévision de la demande" icon="chart-line">
+    Prévisions IA sur 7–30 jours avec une précision de 98% via des ensembles multi-modèles.
+  </Card>
+
+  <Card title="Prédictions de qualité" icon="flask">
+    Scores de qualité prédits pour les lots en cours avant leur finalisation.
+  </Card>
+
+  <Card title="Analytique IoT" icon="microchip">
+    Tableaux de bord en direct : température, RFID et performance des équipements.
+  </Card>
+
+  <Card title="Prévision des coûts" icon="dollar-sign">
+    Tendances de coûts prédictives et détection d’anomalies.
+  </Card>
+
+  <Card title="Réduction du gaspillage" icon="recycle">
+    Opportunités d’optimisation du gaspillage identifiées par IA.
+  </Card>
+
+  <Card title="Santé des équipements" icon="wrench">
+    Maintenance prédictive avant apparition de pannes.
+  </Card>
+</CardGroup>
+
+---
+
+## 📊 Analytique prédictive
+
+<Callout type="info">
+Toutes les prévisions sont mises à jour en continu avec des modèles multi-sources et des intervalles de confiance.
+</Callout>
+
+<Tabs>
+  <Tab title="Prévision de la demande">
+    - Prévisions sur 7–30 jours  
+    - Reconnaissance des tendances saisonnières  
+    - Intégration de facteurs externes (météo, événements)  
+    - Précision du modèle à 98%  
+  </Tab>
+
+  <Tab title="Prédictions de qualité">
+    - Score en temps réel des lots  
+    - Détection précoce des défauts  
+    - Alertes de dérive de processus  
+    - Comparaison historique  
+  </Tab>
+
+  <Tab title="Prévision des coûts">
+    - Tendances des coûts des ingrédients  
+    - Prédiction des prix fournisseurs  
+    - Analyse des écarts budgétaires  
+    - Opportunités d’optimisation  
+  </Tab>
+
+  <Tab title="Santé des équipements">
+    - Maintenance prédictive  
+    - Score de risque de panne  
+    - Détection d’anomalies capteurs  
+    - Prévention des arrêts  
+  </Tab>
+</Tabs>
+
+---
+
+## ⚡ Alertes intelligentes
+
+<Tabs>
+  <Tab title="Détection d’anomalies">
+    Détection automatique de comportements inhabituels sans seuil manuel.
+
+    ```javascript
+    const alert = await salsa.ai.analytics.createSmartAlert({
+      type: "anomaly_detection",
+      metric: "production_efficiency",
+      sensitivity: "medium",
+      actions: ["notify_manager", "create_ticket"]
+    });
+    ```
+
+  </Tab>
+
+  <Tab title="Alertes de seuil">
+    Seuils statiques ou dynamiques ajustés automatiquement.
+
+    ```javascript
+    const alert = await salsa.ai.analytics.createSmartAlert({
+      type: "threshold",
+      metric: "batch_quality_score",
+      threshold: { min: 85, dynamic: true },
+      actions: ["notify_slack", "pause_batch"]
+    });
+    ```
+
+  </Tab>
+
+  <Tab title="Alertes prédictives">
+    Alertes basées sur des projections futures.
+
+    ```javascript
+    const alert = await salsa.ai.analytics.createSmartAlert({
+      type: "predictive",
+      metric: "inventory_stockout_risk",
+      horizon_days: 7,
+      actions: ["auto_reorder", "notify_procurement"]
+    });
+    ```
+
+  </Tab>
+</Tabs>
+
+---
+
+## 🧬 Insights de machine learning
+
+<AccordionGroup>
+  <Accordion title="Analyse de corrélation">
+    Identifie les relations cachées entre variables opérationnelles et résultats de production.
+  </Accordion>
+
+  <Accordion title="Prédiction de tendances">
+    Prévoit les performances futures via des modèles de séries temporelles.
+  </Accordion>
+
+  <Accordion title="Recommandations d’optimisation">
+    Suggestions actionnables avec impact estimé sur coûts et efficacité.
+  </Accordion>
+
+  <Accordion title="Analyse What-If">
+    Simulation de scénarios avec projections et intervalles de confiance.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 🌐 Analytique IoT en temps réel
+
+<CardGroup cols={3}>
+  <Card title="Suivi de température" icon="thermometer">
+    Surveillance continue des conditions environnementales.
+  </Card>
+
+  <Card title="Suivi RFID" icon="scan">
+    Suivi en temps réel des stocks et mouvements.
+  </Card>
+
+  <Card title="Performance des équipements" icon="cpu">
+    Suivi des performances et de l’utilisation des machines.
+  </Card>
+</CardGroup>
+
+---
+
+## 🔮 Analytique prédictive
+
+### Prévision de la demande
+
+```graphql id="x9kq2m"
+query GetAIForecast {
+  forecast(location: "loc_123", days: 14) {
+    predictions {
+      date
+      recipe {
+        name
+        predictedDemand
+        confidenceInterval
+      }
+    }
+  }
+}
+<Callout type="success"> Les prévisions combinent données historiques, météo, événements et tendances saisonnières. </Callout>
+💰 Intelligence financière
+<Tabs> <Tab title="Analyse des coûts"> - Modélisation prédictive des coûts - Analyse des fournisseurs - Détection d’anomalies </Tab> <Tab title="Rentabilité"> - Analyse des marges - Optimisation des prix - Identification des opportunités </Tab> </Tabs>
+🏭 Intelligence opérationnelle
+<CardGroup cols={2}> <Card title="Optimisation de l’efficacité" icon="traffic-cone"> Identification des goulots d’étranglement et impact sur la production. </Card> <Card title="Allocation du personnel" icon="users"> Planification basée sur la demande et les performances historiques. </Card> <Card title="Utilisation des équipements" icon="gear"> Détection des équipements sous-utilisés ou surchargés. </Card> <Card title="Réduction des temps d’arrêt" icon="clock"> Maintenance prédictive basée sur les données IoT. </Card> </CardGroup>
+📤 Export des données
+<CardGroup cols={2}> <Card title="CSV / Excel" icon="file-spreadsheet"> Export avec insights IA intégrés. </Card> <Card title="PDF" icon="file-pdf"> Rapports exécutifs générés automatiquement. </Card> <Card title="JSON / GraphQL" icon="code"> Exports structurés pour intégration. </Card> <Card title="BI Tools" icon="bar-chart"> Connecteurs Power BI et Tableau. </Card> </CardGroup>
+🤖 Briefing IA quotidien
+<Callout type="info"> Chaque matin, l’IA génère un briefing personnalisé basé sur l’analyse nocturne. </Callout> <Callout type="warning"> - 3 opportunités principales - Alertes critiques - Points de performance - Recommandations actionnables </Callout>
+📈 Apprentissage continu
+<Callout type="success"> Le système s’améliore continuellement grâce aux données opérationnelles et aux décisions utilisateur. </Callout>
+Apprentissage des décisions passées
+Amélioration des prédictions
+Adaptation aux tendances saisonnières
+Personnalisation des insights
+```

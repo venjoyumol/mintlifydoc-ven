@@ -1,0 +1,200 @@
+---
+title: "Analytics & Reporting"
+description: "AI-powered insights with predictive analytics and real-time IoT data visualization"
+---
+
+# Analytics & Reporting <span style={{ fontSize: '0.65em', background: '#6366f1', color: 'white', padding: '2px 10px', borderRadius: '999px', marginLeft: '8px' }}>v2.0</span>
+
+Transform operational data into actionable intelligence using AI-driven predictions, real-time IoT analytics, and machine learning insights.
+
+---
+
+## 🧠 Overview
+
+<CardGroup cols={3}>
+  <Card title="Demand Forecasting" icon="chart-line">
+    7–30 day AI-powered demand predictions using multi-model ensemble forecasting.
+  </Card>
+
+  <Card title="Quality Predictions" icon="flask">
+    Predict batch quality before production completes using historical + real-time signals.
+  </Card>
+
+  <Card title="IoT Analytics" icon="microchip">
+    Live monitoring of temperature, RFID tracking, and equipment telemetry.
+  </Card>
+
+  <Card title="Cost Forecasting" icon="dollar-sign">
+    Predictive cost trends with anomaly detection and supplier optimization insights.
+  </Card>
+
+  <Card title="Waste Reduction" icon="recycle">
+    AI identifies inefficiencies and suggests waste reduction opportunities.
+  </Card>
+
+  <Card title="Equipment Health" icon="wrench">
+    Predict failures before downtime occurs using sensor-based predictive models.
+  </Card>
+</CardGroup>
+
+---
+
+## 📊 Predictive Analytics
+
+<Callout type="info">
+All predictions use continuously retrained models with confidence intervals and external signal integration (weather, events, seasonality).
+</Callout>
+
+<Tabs>
+  <Tab title="Demand Forecasting">
+    - 7–30 day predictions  
+    - Seasonal pattern detection  
+    - External data integration  
+    - Confidence interval outputs  
+  </Tab>
+
+  <Tab title="Quality Predictions">
+    - Real-time batch scoring  
+    - Early defect detection  
+    - Process deviation alerts  
+    - Historical comparison baselines  
+  </Tab>
+
+  <Tab title="Cost Forecasting">
+    - Ingredient cost trends  
+    - Supplier price prediction  
+    - Budget variance alerts  
+    - Optimization opportunities  
+  </Tab>
+
+  <Tab title="Equipment Health">
+    - Predictive maintenance  
+    - Failure risk scoring  
+    - Sensor anomaly detection  
+    - Downtime prevention alerts  
+  </Tab>
+</Tabs>
+
+---
+
+## ⚡ Smart Alerts
+
+<Tabs>
+  <Tab title="Anomaly Detection">
+    Detect unusual patterns in efficiency, costs, or sensor data without manual thresholds.
+
+    ```javascript
+    const alert = await salsa.ai.analytics.createSmartAlert({
+      type: "anomaly_detection",
+      metric: "production_efficiency",
+      sensitivity: "medium",
+      actions: ["notify_manager", "create_ticket"]
+    });
+    ```
+
+  </Tab>
+
+  <Tab title="Threshold Alerts">
+    Define static or adaptive thresholds that evolve as your operations scale.
+
+    ```javascript
+    const alert = await salsa.ai.analytics.createSmartAlert({
+      type: "threshold",
+      metric: "batch_quality_score",
+      threshold: { min: 85, dynamic: true },
+      actions: ["notify_slack", "pause_batch"]
+    });
+    ```
+
+  </Tab>
+
+  <Tab title="Predictive Alerts">
+    Get notified before issues occur based on forecast trajectories.
+
+    ```javascript
+    const alert = await salsa.ai.analytics.createSmartAlert({
+      type: "predictive",
+      metric: "inventory_stockout_risk",
+      horizon_days: 7,
+      actions: ["auto_reorder", "notify_procurement"]
+    });
+    ```
+
+  </Tab>
+</Tabs>
+
+---
+
+## 🧬 Machine Learning Insights
+
+<AccordionGroup>
+  <Accordion title="Correlation Analysis">
+    Identifies hidden relationships between operational variables such as humidity, temperature, and batch consistency outcomes.
+  </Accordion>
+
+  <Accordion title="Trend Prediction">
+    Forecasts future performance using time-series models trained on historical production data.
+  </Accordion>
+
+  <Accordion title="Optimization Recommendations">
+    AI-generated suggestions such as supplier changes, schedule adjustments, or ingredient substitutions with quantified impact.
+  </Accordion>
+
+  <Accordion title="What-If Analysis">
+    Simulates operational scenarios (price changes, staffing shifts, demand spikes) and predicts impact ranges before execution.
+  </Accordion>
+</AccordionGroup>
+
+---
+
+## 🌐 Real-Time IoT Analytics
+
+<CardGroup cols={3}>
+  <Card title="Temperature Tracking" icon="thermometer">
+    Continuous environmental monitoring across production facilities.
+  </Card>
+
+  <Card title="RFID Tracking" icon="scan">
+    Real-time inventory movement tracking across warehouses and production lines.
+  </Card>
+
+  <Card title="Equipment Performance" icon="cpu">
+    Live telemetry monitoring for uptime, load, and system efficiency.
+  </Card>
+</CardGroup>
+
+---
+
+## 🔮 Predictive Forecasting
+
+### Demand Forecasting
+
+```graphql id="3kq9xv"
+query GetAIForecast {
+  forecast(location: "loc_123", days: 14) {
+    predictions {
+      date
+      recipe {
+        name
+        predictedDemand
+        confidenceInterval
+      }
+    }
+  }
+}
+<Callout type="success"> Forecasting integrates weather patterns, seasonal trends, and external events to improve accuracy and stability. </Callout>
+💰 Financial Intelligence
+<Tabs> <Tab title="Cost Analysis"> - Predictive expense modeling - Supplier benchmarking - Cost anomaly detection </Tab> <Tab title="Profitability"> - Recipe margin analysis - Pricing optimization - Cost reduction insights </Tab> </Tabs>
+🏭 Operational Intelligence
+<CardGroup cols={2}> <Card title="Efficiency Optimization" icon="traffic-cone"> Detect bottlenecks and quantify their impact on downstream production. </Card> <Card title="Staff Allocation" icon="users"> Optimize shift scheduling based on demand forecasts and throughput data. </Card> <Card title="Equipment Utilization" icon="gear"> Identify underused or overloaded equipment to balance production load. </Card> <Card title="Downtime Reduction" icon="clock"> Predict maintenance needs before failure to reduce unplanned downtime. </Card> </CardGroup>
+📤 Data Export
+<CardGroup cols={2}> <Card title="CSV / Excel" icon="file-spreadsheet"> Export structured data with embedded AI annotations. </Card> <Card title="PDF Reports" icon="file-pdf"> Executive-ready reports with AI-generated summaries. </Card> <Card title="JSON / GraphQL" icon="code"> Developer-friendly structured data exports. </Card> <Card title="BI Tools" icon="bar-chart"> Native integration with Power BI and Tableau. </Card> </CardGroup>
+🤖 Daily AI Briefing
+<Callout type="info"> Every morning, AI generates a personalized operational briefing based on overnight analysis. </Callout> <Callout type="warning"> - Top 3 improvement opportunities - Critical anomalies detected - Performance highlights - Recommended actions </Callout>
+📈 Continuous Learning System
+<Callout type="success"> The system continuously improves by learning from operational outcomes and user decisions. </Callout>
+Learns from real-world decisions
+Improves forecast accuracy over time
+Adapts to seasonal and operational shifts
+Personalizes insights per facility
+```

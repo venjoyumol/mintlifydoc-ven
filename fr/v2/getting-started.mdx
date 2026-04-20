@@ -1,0 +1,428 @@
+---
+title: "Démarrage avec v2.0"
+description: "Guide complet pour configurer Salsa as a Service v2.0 avec fonctionnalités IA et intégration IoT"
+---
+
+# Démarrage <span style={{ fontSize: '0.6em', background: 'linear-gradient(90deg, #6366f1, #8b5cf6)', color: 'white', padding: '2px 8px', borderRadius: '999px', verticalAlign: 'middle', marginLeft: '8px' }}>v2.0</span>
+
+Bienvenue sur v2.0 ! Ce guide vous aidera à configurer votre compte et à exploiter les nouvelles fonctionnalités alimentées par IA, capteurs IoT et intégrations avancées.
+
+---
+
+## Prérequis
+
+<CardGroup cols={2}>
+  <Card title="Exigences de compte" icon="user-check">
+    - Adresse e-mail professionnelle valide
+    - Accès administrateur pour configurer les intégrations
+    - Accès aux systèmes POS et d'inventaire de votre restaurant
+  </Card>
+  <Card title="Matériel optionnel" icon="microchip" color="#6366f1">
+    **Nouveau dans v2.0** : Capteurs IoT pour la surveillance en temps réel de la qualité et de la température.
+  </Card>
+</CardGroup>
+
+---
+
+## Assistant de configuration rapide
+
+<Info>
+  **Configuration intelligente** : v2.0 inclut un assistant de configuration alimenté par IA qui analyse votre profil de restaurant et recommande une configuration optimale automatiquement.
+</Info>
+
+<Steps>
+  <Step title="Créer votre compte">
+    Inscrivez-vous avec votre e-mail professionnel. v2.0 offre l'intégration SSO avec Google, Microsoft et Okta pour les clients entreprise.
+
+    <Tip>Les clients entreprise peuvent activer l'authentification unique (SSO) lors de l'inscription pour un accès simplifié à l'équipe.</Tip>
+  </Step>
+  <Step title="Configuration de profil intelligent">
+    L'assistant IA analyse votre type de restaurant et recommande les paramètres optimaux. Répondez simplement à quelques questions sur vos opérations.
+  </Step>
+  <Step title="Connecter vos systèmes">
+    v2.0 détecte les systèmes compatibles sur votre réseau et offre une configuration d'intégration en un clic pour toutes les plateformes supportées.
+  </Step>
+  <Step title="Importer les données historiques">
+    Importez optionnellement les données historiques de ventes et production pour entraîner le moteur de prévision IA et obtenir des insights immédiats.
+  </Step>
+  <Step title="Configurer les fonctionnalités IA">
+    Activez la prévision de demande, la prédiction de qualité et le réapprovisionnement automatique selon vos besoins opérationnels.
+  </Step>
+</Steps>
+
+---
+
+## Configuration du compte
+
+### Étape 1 : Création de compte
+
+1. Visitez la [page d'inscription](https://app.salsaasaservice.com/signup)
+2. Choisissez votre méthode d'authentification :
+   - E-mail/mot de passe avec 2FA
+   - SSO (Google, Microsoft, Okta)
+   - SAML 2.0 pour entreprise
+3. Vérifiez votre e-mail ou fournisseur SSO
+4. Complétez la vérification d'entreprise améliorée
+
+<Note>
+  **Sécurité renforcée** : v2.0 supporte l'authentification biométrique, les clés de sécurité matérielles et les options de connexion sans mot de passe.
+</Note>
+
+### Étape 2 : Configuration de profil assistée par IA
+
+Accédez à **Paramètres > Profil du restaurant** où l'assistant IA vous guide tout au long de la configuration.
+
+<Accordion title="Informations de base">
+  - Nom du restaurant, adresse et coordonnées
+  - Type de cuisine et spécialisations
+  - Nombre d'emplacements et régions géographiques
+  - Horaires d'ouverture et heures de pointe
+  - **Nouveau** : Importez votre menu pour des suggestions de recettes automatiques
+</Accordion>
+
+<Accordion title="Infrastructure de cuisine">
+  - Taille, disposition et inventaire des équipements de cuisine
+  - Nombre de postes de préparation et capacité de production
+  - Spécifications de réfrigération et de stockage
+  - **Nouveau** : Recommandations de placement des capteurs IoT
+  - **Nouveau** : Intégration des équipements (fours intelligents, réfrigérateurs)
+</Accordion>
+
+<Accordion title="Opérations">
+  - Volume de production quotidien et données historiques
+  - Variétés de salsa actuelles et recettes
+  - Heures de production de pointe et modèles saisonniers
+  - **Nouveau** : L'IA analyse vos modèles et suggère des optimisations
+  - **Nouveau** : Suivi des déchets et objectifs de durabilité
+</Accordion>
+
+<Accordion title="Équipe et permissions">
+  - Structure de l'équipe et organisation des départements
+  - Configuration du contrôle d'accès basé sur les rôles (RBAC)
+  - Politiques de permissions personnalisées
+  - **Nouveau** : Intégration du contrôle d'accès biométrique
+  - **Nouveau** : Règles d'authentification basées sur l'activité
+</Accordion>
+
+---
+
+## Configuration des fonctionnalités IA
+
+### Configuration de la prévision de demande
+
+<Steps>
+  <Step title="Activer les prévisions">
+    Allez dans **Fonctionnalités IA > Prévision de demande** et activez la fonctionnalité.
+  </Step>
+  <Step title="Connecter les sources de données">
+    Liez votre système POS, système de réservation et toutes sources de données externes (APIs météo, calendriers d'événements locaux).
+  </Step>
+  <Step title="Import de données historiques">
+    Importez au moins 90 jours de données de ventes historiques pour une précision optimale. L'IA s'améliore continuellement au fil du temps.
+  </Step>
+  <Step title="Définir les paramètres de prévision">
+    Configurez l'horizon de prévision (7, 14 ou 30 jours), les intervalles de confiance et les seuils d'alerte.
+  </Step>
+  <Step title="Examiner la prévision initiale">
+    L'IA génère votre première prévision dans les 24 heures. Examinez et ajustez selon vos besoins.
+  </Step>
+</Steps>
+
+<Note>
+  **Précision des prévisions** : L'IA atteint une précision de 70–80% avec 90 jours de données et s'améliore à 95%+ après 6 mois d'apprentissage.
+</Note>
+
+### Prédiction de qualité
+
+Configurez la surveillance qualité IA pour détecter les problèmes avant qu'ils ne surviennent :
+
+```javascript
+// Configurer la surveillance qualité via l'API
+const qualityConfig = {
+  enabled: true,
+  monitoring_interval: "5m",
+  thresholds: {
+    temperature: { min: 35, max: 40, unit: "F" },
+    freshness_score: { min: 8.0, max: 10.0 },
+    consistency: { min: 7.5 }
+  },
+  alert_channels: ["email", "sms", "push", "slack"],
+  auto_action: {
+    low_quality_detected: "pause_production",
+    temperature_violation: "notify_manager"
+  }
+};
+```
+
+---
+
+## Intégration de capteurs IoT
+
+### Types de capteurs supportés
+
+<CardGroup cols={3}>
+  <Card title="Capteurs de température" icon="thermometer" color="#ef4444">
+    Surveillez les températures de réfrigération et de cuisson en temps réel sur tous les postes.
+  </Card>
+  <Card title="Capteurs de fraîcheur" icon="leaf" color="#10b981">
+    Les capteurs RFID et chimiques suivent la fraîcheur des ingrédients tout au long du stockage.
+  </Card>
+  <Card title="Mètres de qualité" icon="flask" color="#6366f1">
+    Mesure automatisée du pH, de la viscosité et de la consistance pour chaque lot.
+  </Card>
+</CardGroup>
+
+### Configuration des capteurs IoT
+
+<Steps>
+  <Step title="Sélection du matériel">
+    Choisissez des capteurs compatibles dans le [catalogue de matériel certifié](https://salsaasaservice.com/hardware) ou utilisez nos kits de capteurs préconfigurés.
+  </Step>
+  <Step title="Installation physique">
+    Suivez le guide d'installation pour un placement optimal des capteurs. L'application mobile inclut la visualisation AR pour faciliter le positionnement.
+  </Step>
+  <Step title="Configuration réseau">
+    Connectez les capteurs à votre réseau via WiFi, Bluetooth ou l'appareil passerelle IoT.
+  </Step>
+  <Step title="Enregistrement des capteurs">
+    Utilisez l'application mobile pour scanner les codes QR des capteurs et les enregistrer automatiquement sur votre compte.
+  </Step>
+  <Step title="Calibration">
+    Exécutez la routine de calibration automatisée pour garantir des relevés précis dès le premier jour.
+  </Step>
+</Steps>
+
+<Warning>
+  **Exigences matérielles** : Les capteurs IoT nécessitent une connexion réseau stable. Nous recommandons un réseau IoT dédié pour la sécurité et la fiabilité.
+</Warning>
+
+---
+
+## Configuration d'intégration avancée
+
+### Intégration système POS
+
+<Tabs>
+  <Tab title="Square">
+    <Steps>
+      <Step title="Connexion en un clic">
+        Allez dans **Intégrations > Systèmes POS** et cliquez sur "Connecter Square". Autorisez avec OAuth 2.0.
+      </Step>
+      <Step title="Mappage automatique du menu">
+        L'IA mappe automatiquement les articles du menu Square aux articles d'inventaire avec une précision de 98%. Examinez et confirmez.
+      </Step>
+      <Step title="Synchronisation en temps réel">
+        Activez les mises à jour d'inventaire en temps réel. Les données de ventes se synchronisent en 5 secondes.
+      </Step>
+      <Step title="Configurer les webhooks">
+        Configurez des webhooks bidirectionnels pour des mises à jour instantanées dans les deux systèmes.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Toast">
+    <Steps>
+      <Step title="Connexion par clé API">
+        Entrez vos identifiants API Toast. v2.0 supporte la dernière API Toast v2.
+      </Step>
+      <Step title="Synchronisation du menu">
+        L'IA mappe les structures de menu complexes incluant les modificateurs et articles combinés.
+      </Step>
+      <Step title="Multi-emplacements">
+        Configurez les paramètres spécifiques à chaque emplacement pour les groupes de restaurants.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Clover">
+    <Steps>
+      <Step title="Installation de l'application">
+        Installez l'application Salsa as a Service v2.0 depuis le Clover App Market.
+      </Step>
+      <Step title="Accord des permissions">
+        Accordez les permissions nécessaires pour l'accès aux données d'inventaire et de ventes.
+      </Step>
+      <Step title="Configuration de synchronisation">
+        Choisissez la fréquence de synchronisation et la portée des données.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="POS Entreprise">
+    Pour Oracle Micros, NCR Aloha et autres systèmes entreprise :
+
+    - **Intégration personnalisée** : Notre équipe crée des intégrations sur mesure
+    - **Passerelle API** : Connectivité sécurisée via notre passerelle API entreprise
+    - **Pipeline ETL** : Configurez les règles de transformation des données
+    - **Support dédié** : Les clients entreprise bénéficient d'ingénieurs d'intégration dédiés
+  </Tab>
+</Tabs>
+
+### Intégration chaîne d'approvisionnement
+
+<Info>
+  **Nouveau dans v2.0** : L'intégration directe avec les principaux distributeurs alimentaires permet la commande automatisée basée sur les prévisions IA.
+</Info>
+
+Distributeurs supportés : Sysco, US Foods, Performance Food Group, Gordon Food Service, et distributeurs locaux/régionaux via API.
+
+### Intégration système ERP
+
+<CodeGroup>
+  ```python Python SDK
+  from salsa_sdk import SalsaClient
+
+  client = SalsaClient(api_key="your_api_key")
+
+  erp_connection = client.integrations.connect_erp(
+      system="sap",
+      credentials={
+          "host": "erp.yourcompany.com",
+          "client": "100",
+          "username": "SALSA_INT",
+          "auth_type": "oauth"
+      },
+      sync_options={
+          "inventory": True,
+          "procurement": True,
+          "cost_accounting": True,
+          "frequency": "real-time"
+      }
+  )
+
+  print(f"ERP connecté : {erp_connection.status}")
+  ```
+
+  ```javascript JavaScript SDK
+  const client = new SalsaClient({ apiKey: "your_api_key" });
+
+  const erpConnection = await client.integrations.connectERP({
+    system: "sap",
+    credentials: {
+      host: "erp.yourcompany.com",
+      client: "100",
+      username: "SALSA_INT",
+      authType: "oauth"
+    },
+    syncOptions: {
+      inventory: true,
+      procurement: true,
+      costAccounting: true,
+      frequency: "real-time"
+    }
+  });
+
+  console.log(`ERP connecté : ${erpConnection.status}`);
+  ```
+</CodeGroup>
+
+---
+
+## Première production avec IA
+
+<Steps>
+  <Step title="Consulter les prévisions IA">
+    Vérifiez la prévision de demande pour aujourd'hui et les jours à venir dans **Tableau de bord > Prévisions**.
+  </Step>
+  <Step title="Démarrer la production intelligente">
+    Accédez à **Production > Lot intelligent** et laissez l'IA recommander la taille de lot et le timing optimaux.
+  </Step>
+  <Step title="Surveillance en temps réel">
+    Les capteurs IoT suivent automatiquement la qualité de production. Consultez les métriques en direct sur votre tableau de bord ou application mobile.
+  </Step>
+  <Step title="Vérification de qualité">
+    L'IA analyse les données des capteurs et fournit des prédictions de score de qualité avant la fin du lot.
+  </Step>
+  <Step title="Compléter et apprendre">
+    Terminez le lot. L'IA apprend de cette production pour améliorer les prévisions et recommandations futures.
+  </Step>
+</Steps>
+
+---
+
+## Fonctionnalités de l'application mobile
+
+<CardGroup cols={3}>
+  <Card title="Mode hors ligne" icon="wifi-slash" color="#6366f1">
+    Fonctionnalité complète sans internet. Les modifications se synchronisent automatiquement au retour de la connexion.
+  </Card>
+  <Card title="Placement AR des capteurs" icon="camera" color="#10b981">
+    Utilisez la réalité augmentée pour visualiser et confirmer le placement optimal des capteurs dans votre cuisine.
+  </Card>
+  <Card title="Commandes vocales" icon="microphone" color="#f59e0b">
+    Opération mains libres avec commandes vocales en langage naturel pour les tâches de production courantes.
+  </Card>
+</CardGroup>
+
+---
+
+## Migration depuis v1.0
+
+<Tabs>
+  <Tab title="Migration automatique">
+    **Recommandée pour la plupart des clients.**
+
+    <Steps>
+      <Step title="Demander la migration">
+        Soumettez une demande de migration depuis votre tableau de bord v1.0.
+      </Step>
+      <Step title="Examen par l'équipe">
+        Notre équipe examine votre configuration actuelle et signale toute note de compatibilité.
+      </Step>
+      <Step title="Migration sans interruption">
+        La migration s'effectue automatiquement — toutes les données, recettes et intégrations sont transférées sans interruption.
+      </Step>
+      <Step title="Formation">
+        Bénéficiez d'une formation guidée sur les nouvelles fonctionnalités v2.0 par notre équipe de succès client.
+      </Step>
+    </Steps>
+  </Tab>
+  <Tab title="Migration manuelle">
+    **Pour les clients avec des configurations personnalisées complexes.**
+
+    <Steps>
+      <Step title="Exporter les données">
+        Exportez toutes les données depuis v1.0 via l'outil de migration de votre tableau de bord.
+      </Step>
+      <Step title="Examiner le rapport de compatibilité">
+        Consultez le rapport généré pour identifier les intégrations personnalisées nécessitant une mise à jour.
+      </Step>
+      <Step title="Ajuster les intégrations">
+        Mettez à jour les intégrations personnalisées pour les aligner avec l'API v2.0.
+      </Step>
+      <Step title="Importer et valider">
+        Importez les données dans votre compte v2.0 et exécutez la suite de validation avant la mise en production.
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+---
+
+## Prochaines étapes
+
+<CardGroup cols={3}>
+  <Card title="Utilisation avancée" icon="bolt" href="/fr/v2/utilisation-avancee">
+    Plongée profonde dans les prévisions IA, la surveillance IoT et l'automatisation des workflows.
+  </Card>
+  <Card title="Guide d'intégrations" icon="plug" href="/fr/v2/integrations">
+    Explorez toutes les 50+ intégrations disponibles et options de connexion.
+  </Card>
+  <Card title="Documentation API" icon="code" href="/fr/v2/reference-api">
+    Construisez des intégrations personnalisées avec l'API GraphQL.
+  </Card>
+</CardGroup>
+
+---
+
+## Besoin d'aide ?
+
+<Note>
+  **Intégration gratuite** : Tous les clients v2.0 reçoivent des sessions d'intégration gratuites avec notre équipe de succès client.
+</Note>
+
+| Canal | Détails | Disponibilité |
+|---|---|---|
+| 🤖 Assistant IA | Guidance et réponses dans l'application | 24/7 |
+| 💬 Chat en direct | Chat en temps réel dans votre tableau de bord | 24/7 |
+| 📧 E-mail | support@salsaasaservice.com | Réponse 2–4h |
+| 📞 Téléphone | 1-800-SALSA-V2 | Horaires étendus |
+| 🎥 Bibliothèque vidéo | Tutoriels pour toutes les fonctionnalités | À la demande |
+| 📚 Documentation | Guides complets et référence API | À la demande |
